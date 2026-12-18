@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a1540">
+<title>Servi Autos | Taller Automotriz Profesional en Tlajomulco de Zúñiga</title>
+<meta name="description" content="Servi Autos: taller automotriz profesional en Tlajomulco de Zúñiga. Frenos, afinación, diagnóstico computarizado, suspensión, flotillas y traslado sin costo. Agenda tu cita por WhatsApp.">
+<meta name="keywords" content="taller automotriz Tlajomulco, mecánica Tlajomulco, diagnóstico computarizado, frenos, afinación, flotillas, Servi Autos">
+<meta name="author" content="Servi Autos">
+<meta property="og:title" content="Servi Autos | Taller Automotriz en Tlajomulco">
+<meta property="og:description" content="Profesionales al servicio de tu automóvil. Diagnóstico computarizado, mecánica general y traslado sin costo.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" type="image/png" href="logo-servi-autos.png">
+<link rel="apple-touch-icon" href="logo-servi-autos.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1a1540;
+    --navy-dark:#100d28;
+    --navy-soft:#2a2460;
+    --purple:#47009a;
+    --purple-soft:#5c1aad;
+    --red:#e30613;
+    --red-dark:#b80510;
+    --yellow:#ffc107;
+    --green:#25d366;
+    --green-dark:#128c7e;
+    --light:#f4f5fa;
+    --white:#ffffff;
+    --text:#2c2c3e;
+    --muted:#6a6a82;
+    --radius:16px;
+    --radius-sm:12px;
+    --shadow:0 8px 28px rgba(16,13,40,.10);
+    --shadow-lg:0 16px 40px rgba(16,13,40,.14);
+    --safe-b:env(safe-area-inset-bottom,0px);
+    --safe-l:env(safe-area-inset-left,0px);
+    --safe-r:env(safe-area-inset-right,0px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:110px}
+  body{font-family:'Open Sans',system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.65;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+  h1,h2,h3,h4{font-family:'Montserrat',sans-serif;color:var(--navy);line-height:1.2;font-weight:800}
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit;touch-action:manipulation}
+  button{touch-action:manipulation;font-family:inherit}
+  .container{width:min(1140px,92%);margin-inline:auto}
+  section{padding:84px 0}
+  .section-head{text-align:center;max-width:680px;margin:0 auto 52px}
+  .section-head .tag{
+    display:inline-block;background:rgba(227,6,19,.09);color:var(--red);
+    font-weight:700;font-size:.78rem;letter-spacing:1.8px;text-transform:uppercase;
+    padding:7px 18px;border-radius:50px;margin-bottom:16px
+  }
+  .section-head h2{font-size:clamp(1.6rem,3.4vw,2.35rem)}
+  .section-head p{color:var(--muted);margin-top:14px;font-size:1.02rem}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:'Montserrat',sans-serif;font-weight:700;font-size:.95rem;
+    padding:15px 30px;border-radius:50px;border:none;cursor:pointer;
+    transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+    min-height:50px
+  }
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-wa{background:var(--green);color:#fff;box-shadow:0 8px 24px rgba(37,211,102,.32)}
+  .btn-wa:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 12px 28px rgba(37,211,102,.4)}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 8px 24px rgba(227,6,19,.28)}
+  .btn-red:hover{background:var(--red-dark);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.65)}
+  .btn-ghost:hover{background:#fff;color:var(--navy);border-color:#fff}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+  .reveal.visible{opacity:1;transform:none}
+  input,select,textarea{font-size:16px}
+
+  /* ===== Logo ===== */
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{height:48px;width:auto;flex:none}
+  .logo .brand{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.35rem;line-height:1.05}
+  .logo .brand .s1{color:var(--navy)}
+  .logo .brand .s2{color:var(--red)}
+  .logo .brand small{display:block;font-size:.58rem;font-weight:700;letter-spacing:2.2px;color:var(--muted);margin-top:2px}
+
+  /* ===== Top bar ===== */
+  .topbar{background:var(--navy-dark);color:#c8c9e0;font-size:.84rem;padding:9px 0}
+  .topbar .container{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .topbar a{color:#fff;font-weight:600}
+  .topbar a:hover{color:var(--yellow)}
+  .topbar .free{color:var(--yellow);font-weight:700;display:inline-flex;align-items:center;gap:7px}
+
+  /* ===== Nav ===== */
+  header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);box-shadow:0 2px 16px rgba(16,13,40,.07)}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+  .nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+  .nav-links a{font-weight:600;font-size:.92rem;color:var(--navy);transition:color .2s}
+  .nav-links a:hover{color:var(--red)}
+  .nav-cta{background:var(--red)!important;color:#fff!important;padding:11px 22px;border-radius:50px;font-weight:700}
+  .nav-cta:hover{background:var(--red-dark)!important}
+  .hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;width:48px;height:48px;padding:10px}
+  .hamburger span{width:26px;height:3px;background:var(--navy);border-radius:3px;transition:.3s}
+  .hamburger.active span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .hamburger.active span:nth-child(2){opacity:0}
+  .hamburger.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;color:#fff;padding:100px 0 88px;
+    background:
+      linear-gradient(125deg,rgba(16,13,40,.95) 0%,rgba(26,21,64,.9) 50%,rgba(71,0,154,.78) 100%),
+      url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    background-color:var(--navy-dark)
+  }
+  .hero .container{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center}
+  .hero-brand{
+    background:#fff;border-radius:18px;padding:12px 22px 12px 14px;
+    display:inline-flex;align-items:center;gap:14px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);margin-bottom:24px
+  }
+  .hero-brand img{height:72px;width:auto}
+  .hero-brand .brand-txt{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.55rem;line-height:1.05;color:var(--navy)}
+  .hero-brand .brand-txt span{color:var(--red)}
+  .hero-brand .brand-txt small{display:block;font-size:.6rem;font-weight:700;letter-spacing:2.4px;color:var(--muted);margin-top:3px}
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    padding:8px 18px;border-radius:50px;font-size:.84rem;font-weight:600;margin-bottom:20px
+  }
+  .hero .badge b{color:var(--yellow)}
+  .hero h1{color:#fff;font-size:clamp(1.95rem,4.4vw,3.15rem);font-weight:900}
+  .hero h1 span{color:var(--yellow)}
+  .hero p{margin:18px 0 30px;font-size:1.06rem;color:#e4e4f2;max-width:540px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:32px;margin-top:42px;flex-wrap:wrap}
+  .hero-stats .num{font-family:'Montserrat',sans-serif;font-size:1.85rem;font-weight:800;color:var(--yellow)}
+  .hero-stats .lbl{font-size:.84rem;color:#c9c9e0}
+  .hero-card{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(8px);border-radius:var(--radius);padding:28px 26px
+  }
+  .hero-card h3{color:#fff;font-size:1.08rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .hero-card ul{list-style:none;display:grid;gap:13px}
+  .hero-card li{display:flex;gap:12px;align-items:flex-start;font-size:.94rem;color:#e8e8f4}
+  .hero-card li svg{flex:none;width:20px;height:20px;color:var(--yellow);margin-top:2px}
+
+  /* ===== Trust strip ===== */
+  .trust{background:var(--navy);padding:0}
+  .trust .container{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .trust-item{display:flex;align-items:center;gap:14px;padding:26px 16px;color:#fff;border-right:1px solid rgba(255,255,255,.1)}
+  .trust-item:last-child{border-right:none}
+  .trust-item svg{width:32px;height:32px;color:var(--yellow);flex:none}
+  .trust-item b{display:block;font-size:.93rem}
+  .trust-item small{color:#c4c4de;font-size:.8rem}
+
+  /* ===== Services ===== */
+  .services{background:var(--light)}
+  .grid-services{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{
+    background:#fff;border-radius:var(--radius);padding:30px 24px;
+    box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease,border-color .3s;
+    border-top:4px solid transparent;border:1px solid #ececf4;border-top-width:4px
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-top-color:var(--red)}
+  .card .icon{
+    width:56px;height:56px;border-radius:14px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-soft));
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px
+  }
+  .card .icon svg{width:28px;height:28px;color:#fff}
+  .card:nth-child(even) .icon{background:linear-gradient(135deg,var(--red),var(--red-dark))}
+  .card h3{font-size:1.1rem;margin-bottom:10px}
+  .card p{font-size:.93rem;color:var(--muted);line-height:1.55}
+  .card .more{
+    display:inline-flex;align-items:center;gap:6px;margin-top:16px;
+    color:var(--red);font-weight:700;font-size:.88rem;min-height:42px;transition:gap .2s
+  }
+  .card .more:hover{gap:10px}
+
+  /* ===== Promo ===== */
+  .promo{background:linear-gradient(120deg,var(--navy-dark),var(--navy-soft) 55%,var(--purple));color:#fff;padding:56px 0}
+  .promo .container{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .promo-box{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+    border-radius:var(--radius);padding:30px;display:flex;gap:20px;align-items:flex-start
+  }
+  .promo-box svg{width:48px;height:48px;color:var(--yellow);flex:none}
+  .promo-box h3{color:#fff;font-size:1.2rem;margin-bottom:8px}
+  .promo-box p{color:#d8d8ec;font-size:.95rem}
+
+  /* ===== Brands ===== */
+  .brands .chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .chip{
+    background:#fff;border:2px solid #e6e6f0;border-radius:50px;
+    padding:10px 22px;font-weight:700;color:var(--navy);font-size:.9rem;
+    transition:.25s;font-family:'Montserrat',sans-serif
+  }
+  .chip:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
+
+  /* ===== About ===== */
+  .about .container{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about-img{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+  .about-img::after{content:"";position:absolute;inset:0;border:5px solid var(--navy);border-radius:var(--radius);pointer-events:none;opacity:.85}
+  .about h2{font-size:clamp(1.55rem,3vw,2.15rem);margin-bottom:16px}
+  .about .txt > p{color:var(--muted);margin-bottom:22px}
+  .check-list{list-style:none;display:grid;gap:14px}
+  .check-list li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--navy);font-size:.95rem}
+  .check-list svg{flex:none;width:24px;height:24px;color:var(--green-dark);background:rgba(37,211,102,.12);border-radius:50%;padding:4px}
+
+  /* ===== Gallery ===== */
+  .gallery{background:var(--light)}
+  .grid-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  figure.g-item{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--navy),var(--purple));position:relative}
+  figure.g-item img{width:100%;height:250px;object-fit:cover;transition:transform .45s ease}
+  figure.g-item:hover img{transform:scale(1.05)}
+  figure.g-item figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;
+    font-weight:700;font-size:.9rem;background:linear-gradient(transparent,rgba(16,13,40,.88))
+  }
+
+  /* ===== Testimonials ===== */
+  .grid-testi{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .testi{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:1px solid #ececf4}
+  .stars{color:var(--yellow);font-size:1.05rem;letter-spacing:2px;margin-bottom:12px}
+  .testi p{font-size:.94rem;color:var(--muted);font-style:italic;line-height:1.6}
+  .testi .who{display:flex;align-items:center;gap:12px;margin-top:18px}
+  .testi .av{
+    width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-family:'Montserrat',sans-serif;font-size:.9rem
+  }
+  .testi .who b{color:var(--navy);font-size:.92rem}
+  .testi .who small{display:block;color:var(--muted);font-size:.78rem}
+
+  /* ===== Contact ===== */
+  .contact{background:var(--light)}
+  .contact .container{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+  .info-card{
+    background:#fff;border-radius:var(--radius-sm);padding:18px 20px;box-shadow:var(--shadow);
+    display:flex;gap:16px;align-items:flex-start;margin-bottom:14px;transition:transform .25s;border:1px solid #ececf4
+  }
+  .info-card:hover{transform:translateX(5px)}
+  .info-card .ic{
+    width:48px;height:48px;flex:none;border-radius:12px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-soft));
+    display:flex;align-items:center;justify-content:center
+  }
+  .info-card .ic svg{width:24px;height:24px;color:#fff}
+  .info-card h4{font-size:.98rem;margin-bottom:3px}
+  .info-card p,.info-card a{color:var(--muted);font-size:.9rem}
+  .info-card a:hover{color:var(--red)}
+  form{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:var(--shadow);border:1px solid #ececf4}
+  form h3{font-size:1.25rem;margin-bottom:6px}
+  form .sub{color:var(--muted);font-size:.9rem;margin-bottom:24px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:.84rem;color:var(--navy);margin-bottom:6px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 15px;border:2px solid #e4e4ee;border-radius:10px;
+    font-family:inherit;font-size:.95rem;color:var(--text);background:var(--light);
+    transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none
+  }
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231a1540' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:38px
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);background:#fff}
+  .field textarea{resize:vertical;min-height:105px}
+  .form-note{font-size:.8rem;color:var(--muted);margin-top:14px;text-align:center}
+
+  /* ===== Map ===== */
+  .map-wrap{padding:0}
+  .map-head{background:var(--navy);color:#fff;text-align:center;padding:32px 0}
+  .map-head h2{color:#fff;font-size:1.55rem;margin-bottom:8px}
+  .map-head p{color:#c4c4de}
+  .map-head a{color:var(--yellow);font-weight:700}
+  iframe.map{width:100%;height:400px;border:0;display:block}
+
+  /* ===== Footer ===== */
+  footer{background:var(--navy-dark);color:#b0b1cc;padding:56px 0 0}
+  .foot-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:40px;padding-bottom:40px}
+  footer .logo-foot{display:inline-block;background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:14px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  footer .logo-foot img{height:70px;width:auto}
+  footer h4{color:#fff;font-size:1rem;margin-bottom:16px}
+  footer ul{list-style:none;display:grid;gap:10px}
+  footer ul a:hover{color:var(--yellow)}
+  footer .fcontact li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+  footer .fcontact svg{width:17px;height:17px;color:var(--yellow);flex:none;margin-top:3px}
+  .copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding:18px 0;font-size:.82rem}
+  .copy b{color:#fff}
+
+  /* WhatsApp float */
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;z-index:1200;width:58px;height:58px;
+    background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 26px rgba(37,211,102,.48);animation:pulse 2.2s infinite
+  }
+  .wa-float svg{width:30px;height:30px;color:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+  .mobile-bar{display:none}
+
+  /* ===== Tablet ===== */
+  @media(max-width:980px){
+    .hero .container,.about .container,.contact .container{grid-template-columns:1fr}
+    .grid-services,.grid-testi,.grid-gallery{grid-template-columns:repeat(2,1fr)}
+    .trust .container{grid-template-columns:repeat(2,1fr)}
+    .trust-item{border-bottom:1px solid rgba(255,255,255,.1)}
+    .promo .container{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .about-img{order:-1}
+  }
+
+  /* ===== Mobile ===== */
+  @media(max-width:640px){
+    html{scroll-padding-top:78px}
+    section{padding:52px 0}
+    .topbar{padding:7px 0;text-align:center}
+    .topbar .container{justify-content:center}
+    .topbar .contact-info{display:none}
+    .topbar .free{font-size:.78rem}
+    .logo img{height:40px}
+    .logo .brand{font-size:1.15rem}
+    .nav-links{
+      position:fixed;inset:0;background:linear-gradient(160deg,var(--navy-dark),var(--navy-soft));
+      flex-direction:column;justify-content:center;align-items:center;gap:6px;
+      padding:100px 24px calc(110px + var(--safe-b));transform:translateX(100%);
+      transition:transform .35s ease;z-index:1001;width:100%
+    }
+    .nav-links.open{transform:none}
+    .nav-links li{width:100%;text-align:center}
+    .nav-links a{display:block;color:#fff;font-size:1.12rem;padding:14px;border-radius:12px;min-height:48px}
+    .nav-links a:active{background:rgba(255,255,255,.1)}
+    .nav-cta{margin-top:10px;background:var(--green)!important;width:80%;max-width:300px}
+    .hamburger{display:flex;position:relative;z-index:1002}
+    .hamburger.active span{background:#fff}
+    body.menu-open{overflow:hidden}
+    .hero{padding:44px 0 52px}
+    .hero-brand{padding:10px 16px 10px 10px;gap:12px;margin-bottom:18px}
+    .hero-brand img{height:56px}
+    .hero-brand .brand-txt{font-size:1.25rem}
+    .hero .badge{font-size:.72rem;padding:7px 14px;margin-bottom:14px}
+    .hero h1{font-size:clamp(1.7rem,6.8vw,2.3rem)}
+    .hero p{font-size:.97rem;margin:14px 0 24px}
+    .hero-actions{flex-direction:column;gap:12px}
+    .hero-actions .btn{width:100%}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:28px;text-align:center}
+    .hero-stats .num{font-size:1.3rem}
+    .hero-stats .lbl{font-size:.7rem}
+    .hero-card{padding:20px;border-radius:14px}
+    .hero-card li{font-size:.88rem}
+    .trust .container{
+      display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;padding:0 4%
+    }
+    .trust .container::-webkit-scrollbar{display:none}
+    .trust-item{min-width:82%;scroll-snap-align:center;border-right:none;border-bottom:none}
+    .trust-item svg{width:28px;height:28px}
+    .trust-item b{font-size:.88rem}
+    .grid-services{gap:16px}
+    .card{padding:24px 20px}
+    .card .icon{width:50px;height:50px;margin-bottom:14px}
+    .card h3{font-size:1.05rem}
+    .promo{padding:44px 0}
+    .promo-box{padding:22px;gap:14px;flex-direction:column}
+    .promo-box svg{width:40px;height:40px}
+    .promo-box h3{font-size:1.08rem}
+    .about .container{gap:32px}
+    .about-img::after{border-width:4px}
+    .check-list li{font-size:.92rem}
+    .grid-gallery{gap:16px}
+    figure.g-item img{height:200px}
+    .grid-testi{
+      display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;gap:14px;margin-inline:-4%;padding-inline:4%;
+      overscroll-behavior-x:contain
+    }
+    .grid-testi::-webkit-scrollbar{display:none}
+    .testi{min-width:86%;scroll-snap-align:center;padding:22px}
+    .contact .container{gap:32px}
+    .contact .section-head{text-align:center}
+    form{padding:24px 18px}
+    .frow{grid-template-columns:1fr;gap:0}
+    .field input,.field select,.field textarea{padding:14px 15px}
+    form .btn{width:100%}
+    .map-head{padding:24px 0}
+    .map-head h2{font-size:1.28rem}
+    iframe.map{height:280px}
+    footer{padding-top:40px}
+    .foot-grid{grid-template-columns:1fr;gap:28px}
+    footer .logo-foot img{height:60px}
+    footer .copy{padding-bottom:calc(22px + var(--safe-b))}
+    .wa-float{display:none}
+    .mobile-bar{
+      display:grid;position:fixed;bottom:0;left:0;right:0;z-index:1150;background:#fff;
+      box-shadow:0 -6px 24px rgba(16,13,40,.14);grid-template-columns:1fr 1.5fr 1fr;gap:8px;
+      padding:10px calc(12px + var(--safe-r)) calc(10px + var(--safe-b)) calc(12px + var(--safe-l))
+    }
+    .mobile-bar a{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+      border-radius:12px;padding:9px 6px;font-family:'Montserrat',sans-serif;font-weight:700;
+      font-size:.72rem;color:#fff;min-height:52px
+    }
+    .mobile-bar svg{width:20px;height:20px}
+    .mb-call{background:var(--navy)}
+    .mb-wa{background:var(--green)}
+    .mb-map{background:var(--red)}
+    body{padding-bottom:82px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="container">
+    <span class="free">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      Traslado SIN COSTO dentro del área
+    </span>
+    <span class="contact-info">📞 <a href="tel:+523318095768">33 1809 5768</a> &nbsp;|&nbsp; ✉️ <a href="mailto:serviautos97@gmail.com">serviautos97@gmail.com</a></span>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header>
+  <nav class="container">
+    <a href="#inicio" class="logo" aria-label="Servi Autos - Inicio">
+      <img src="logo-servi-autos.png" alt="Servi Autos logo" width="226" height="172">
+      <span class="brand"><span class="s1">SERVI</span><span class="s2">AUTOS</span><small>TALLER AUTOMOTRIZ</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a class="nav-cta" href="https://wa.me/523318095768?text=Hola%20Servi%20Autos%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">Agendar cita</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="container">
+    <div>
+      <div class="hero-brand">
+        <img src="logo-servi-autos.png" alt="Servi Autos" width="226" height="172">
+        <span class="brand-txt">SERVI <span>AUTOS</span><small>TALLER AUTOMOTRIZ</small></span>
+      </div>
+      <br>
+      <span class="badge">🔧 <b>Taller Automotriz</b> · Tlajomulco de Zúñiga, Jal.</span>
+      <h1>Profesionales al servicio de <span>tu automóvil</span></h1>
+      <p>En <strong>Servi Autos</strong> cuidamos tu vehículo como si fuera nuestro: mecánica general, diagnóstico computarizado y atención honesta para todas las marcas. ¡Maneja tranquilo, nosotros nos encargamos!</p>
+      <div class="hero-actions">
+        <a class="btn btn-wa" href="https://wa.me/523318095768?text=Hola%20Servi%20Autos%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.5-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.6-1.5-.9-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.8.8-1.2 1.9-1.2 3.2.1 1.4.6 2.7 1.5 3.8 1.7 2.5 3.9 4.5 6.6 5.6 2.3 1 3.5.9 4.8.7.8-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Agendar por WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">9+</div><div class="lbl">Servicios especializados</div></div>
+        <div><div class="num">100%</div><div class="lbl">Todas las marcas</div></div>
+        <div><div class="num">$0</div><div class="lbl">Traslado dentro del área</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2" width="22" height="22"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        Tu seguridad primero
+      </h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Diagnóstico computarizado: encontramos la falla real, sin adivinar.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Equipo profesional y elevadores de 2 postes.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Mantenimiento a flotillas para tu empresa.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Precios justos y explicados con claridad.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<div class="trust">
+  <div class="container">
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="m8 11 2.5 2.5L16 8"/></svg><div><b>Diagnóstico computarizado</b><small>Escaneo electrónico preciso</small></div></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><div><b>Servicio rápido</b><small>Te avisamos de avances</small></div></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg><div><b>Todas las marcas</b><small>Ford, VW, Toyota, Nissan y más</small></div></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><div><b>Traslado sin costo</b><small>Dentro del área</small></div></div>
+  </div>
+</div>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Lo que hacemos por ti</span>
+      <h2>Servicios pensados para que tu auto dure más</h2>
+      <p>Cada servicio lo realizamos con equipo profesional y repuestos de calidad. Elige lo que necesitas y agenda tu cita en segundos.</p>
+    </div>
+    <div class="grid-services">
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+        <h3>Sistema de frenos</h3><p>Revisamos pastillas, discos, líneas y fluido de frenos para que detengas tu auto con total confianza y seguridad.</p>
+        <a class="more" href="https://wa.me/523318095768?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20Sistema%20de%20Frenos" target="_blank" rel="noopener">Agendar →</a></div>
+
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2h6v5l-2 3v5a3 3 0 0 1-2 5 3 3 0 0 1-2-5v-5L7 7z"/><path d="M10 22h4"/></svg></div>
+        <h3>Afinación</h3><p>Cambio de bujías, filtros y ajustes finos para recuperar la potencia del motor y ahorrar combustible.</p>
+        <a class="more" href="https://wa.me/523318095768?text=Hola%2C%20quiero%20agendar%20una%20Afinaci%C3%B3n" target="_blank" rel="noopener">Agendar →</a></div>
+
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4 6l16 12M20 6 4 18M2 12h20"/><path d="m12 2-2 3h4zM12 22l-2-3h4z"/></svg></div>
+        <h3>Sistema de enfriamiento</h3><p>Revisión de radiador, termostato, bomba y refrigerante para evitar sobrecalentamientos que dañen tu motor.</p>
+        <a class="more" href="https://wa.me/523318095768?text=Hola%2C%20necesito%20revisi%C3%B3n%20del%20Sistema%20de%20Enfriamiento" target="_blank" rel="noopener">Agendar →</a></div>
+
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m6 10 2 2 4-4"/></svg></div>
+        <h3>Diagnóstico computarizado</h3><p>Escaneo electrónico que detecta la falla real de tu vehículo sin adivinar: vamos directo a la solución.</p>
+        <a class="more" href="https://wa.me/523318095768?text=Hola%2C%20quiero%20un%20Diagn%C3%B3stico%20Computarizado" target="_blank" rel="noopener">Agendar →</a></div>
+
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M12 18a3 3 0 0 0 3-3"/></svg></div>
+        <h3>Fuel Injection · Limpieza de inyectores</h3><p>Limpieza y mantenimiento del sistema de inyección para un motor suave, eficiente y sin tirones.</p>
+        <a class="more" href="https://wa.me/523318095768?text=Hola%2C%20quiero%20Limpieza%20de%20Inyectores" target="_blank" rel="noopener">Agendar →</a></div>
+
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="12" rx="2"/><path d="M22 11v4"/><path d="m11 9-2 4h4l-2 4"/></svg></div>
+        <h3>Sistema eléctrico</h3><p>Batería, alternador, arnés, luces y sensores: resolvemos fallas eléctricas con precisión y sin daños.</p>
+        <a class="more" href="https://wa.me/523318095768?text=Hola%2C%20tengo%20una%20falla%20el%C3%A9ctrica%20en%20mi%20auto" target="_blank" rel="noopener">Agendar →</a></div>
+
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21 9 3h6l5 18"/><path d="M12 7v3M12 13v3"/></svg></div>
+        <h3>Revisión para carretera</h3><p>Chequeo completo antes de tu viaje: niveles, llantas, luces, frenos y más. Viaja con tranquilidad.</p>
+        <a class="more" href="https://wa.me/523318095768?text=Hola%2C%20quiero%20una%20Revisi%C3%B3n%20para%20Carretera" target="_blank" rel="noopener">Agendar →</a></div>
+
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3h8M8 21h8"/><path d="M9 3c0 3 6 3 6 6s-6 3-6 6 6 3 6 6"/></svg></div>
+        <h3>Suspensión y dirección</h3><p>Amortiguadores, rótulas, terminales y dirección: recupera una conducción suave, firme y estable.</p>
+        <a class="more" href="https://wa.me/523318095768?text=Hola%2C%20necesito%20revisi%C3%B3n%20de%20Suspensi%C3%B3n%20y%20Direcci%C3%B3n" target="_blank" rel="noopener">Agendar →</a></div>
+
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h13v11H1z"/><path d="M14 9h4l4 4v4h-8z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg></div>
+        <h3>Mantenimiento a flotillas</h3><p>Planes personalizados para empresas: mantenemos tus unidades en la calle, no en el taller. Agenda por volumen.</p>
+        <a class="more" href="https://wa.me/523318095768?text=Hola%2C%20me%20interesa%20el%20servicio%20de%20Mantenimiento%20a%20Flotillas" target="_blank" rel="noopener">Cotizar →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMO ============ -->
+<section class="promo">
+  <div class="container">
+    <div class="promo-box reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <div><h3>¿Tu auto no enciende? Lo trasladamos gratis</h3><p>Brindamos <strong>traslado sin costo dentro del área</strong>. Tú llámanos y nosotros vamos por tu vehículo: sin grúas, sin gastos extra.</p></div>
+    </div>
+    <div class="promo-box reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <div><h3>Mantenimiento a flotillas</h3><p>¿Tienes una empresa con vehículos? Diseñamos planes de mantenimiento preventivo para que tu operación nunca se detenga.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOSOTROS ============ -->
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1000&q=80" alt="Interior del taller Servi Autos con elevadores de dos postes" loading="lazy" decoding="async" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a1540,#e30613)';this.remove()">
+    </div>
+    <div class="txt reveal">
+      <span class="tag" style="display:inline-block;background:rgba(227,6,19,.09);color:var(--red);font-weight:700;font-size:.78rem;letter-spacing:1.8px;text-transform:uppercase;padding:7px 18px;border-radius:50px;margin-bottom:14px">Conócenos</span>
+      <h2>Un taller de confianza en Tlajomulco</h2>
+      <p>En <strong>Servi Autos</strong> somos profesionales al servicio de su automóvil. Contamos con instalaciones amplias, elevadores de dos postes y equipo de diagnóstico moderno para atender cualquier marca y modelo con honestidad y rapidez.</p>
+      <ul class="check-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Técnicos experimentados en mecánica general y electrónica automotriz.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Explicamos cada reparación antes de hacerla: cero sorpresas en el presupuesto.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Atendemos Nissan, Volkswagen, Ford, Chevrolet, Toyota, Honda, Mazda, Mitsubishi, Jeep y más.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Ubicación céntrica en Tlajomulco de Zúñiga, fácil de llegar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARCAS ============ -->
+<section class="brands">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Multimarca</span>
+      <h2>Atendemos todas las marcas</h2>
+    </div>
+    <div class="chips reveal">
+      <span class="chip">Ford</span><span class="chip">Chevrolet</span><span class="chip">Volkswagen</span>
+      <span class="chip">Toyota</span><span class="chip">Honda</span><span class="chip">Nissan</span>
+      <span class="chip">Mazda</span><span class="chip">Mitsubishi</span><span class="chip">Jeep</span>
+      <span class="chip">Dodge</span><span class="chip">GM</span><span class="chip">Chrysler</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA ============ -->
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Nuestras instalaciones</span>
+      <h2>Conoce el taller por dentro</h2>
+    </div>
+    <div class="grid-gallery">
+      <figure class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=800&q=80" alt="Elevadores de dos postes" loading="lazy" decoding="async" onerror="this.remove()">
+        <figcaption>Elevadores de 2 postes para un servicio seguro</figcaption>
+      </figure>
+      <figure class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b4850?auto=format&fit=crop&w=800&q=80" alt="Fachada del taller" loading="lazy" decoding="async" onerror="this.remove()">
+        <figcaption>Instalaciones amplias en Tlajomulco de Zúñiga</figcaption>
+      </figure>
+      <figure class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" alt="Diagnóstico computarizado" loading="lazy" decoding="async" onerror="this.remove()">
+        <figcaption>Diagnóstico computarizado para todas las marcas</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIOS ============ -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Clientes felices</span>
+      <h2>Lo que dicen de nosotros</h2>
+    </div>
+    <div class="grid-testi">
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Me hicieron el diagnóstico computarizado y encontraron la falla que en otro taller no pudieron. Muy honestos y rápidos."</p>
+        <div class="who"><span class="av">LM</span><div><b>Luis M.</b><small>Afinación y diagnóstico</small></div></div>
+      </div>
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Llevo la flotilla de mi negocio aquí. El mantenimiento a flotillas me ha ahorrado muchos dolores de cabeza."</p>
+        <div class="who"><span class="av">AR</span><div><b>Andrea R.</b><small>Mantenimiento a flotillas</small></div></div>
+      </div>
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Mi carro no encendía y lo trasladaron sin costo. Me lo dejaron como nuevo. 100% recomendados."</p>
+        <div class="who"><span class="av">JS</span><div><b>Jorge S.</b><small>Sistema eléctrico</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contact" id="contacto">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-head" style="text-align:left;margin:0 0 28px">
+        <span class="tag">Contáctanos</span>
+        <h2>Agenda tu cita hoy mismo</h2>
+        <p>Escríbenos o llámanos, respondemos rápido. También puedes dejarnos tus datos y nosotros te contactamos.</p>
+      </div>
+      <a class="info-card" href="tel:+523318095768">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+        <div><h4>Teléfono</h4><p>33 1809 5768</p></div>
+      </a>
+      <a class="info-card" href="https://wa.me/523318095768" target="_blank" rel="noopener">
+        <div class="ic" style="background:linear-gradient(135deg,#25d366,#128c7e)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></div>
+        <div><h4>WhatsApp</h4><p>33 1809 5768 · Respuesta inmediata</p></div>
+      </a>
+      <a class="info-card" href="mailto:serviautos97@gmail.com">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+        <div><h4>Correo</h4><p>serviautos97@gmail.com</p></div>
+      </a>
+      <div class="info-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><h4>Dirección</h4><p>Escobedo Oriente No. 129-A (entre Higuera y Aguirre), Tlajomulco de Zúñiga, Jalisco.</p></div>
+      </div>
+      <div class="info-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div><h4>Horario</h4><p>Lunes a Sábado · 9:00 – 19:00 hrs</p></div>
+      </div>
+    </div>
+
+    <form id="contactForm" class="reveal">
+      <h3>Envíanos tu solicitud</h3>
+      <p class="sub">Al enviar, se abrirá WhatsApp con tu mensaje listo para nosotros.</p>
+      <div class="frow">
+        <div class="field"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required></div>
+        <div class="field"><label for="tel">Teléfono *</label><input id="tel" name="tel" type="tel" inputmode="tel" placeholder="33 0000 0000" autocomplete="tel" required></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label for="email">Correo</label><input id="email" name="email" type="email" inputmode="email" placeholder="tucorreo@ejemplo.com" autocomplete="email"></div>
+        <div class="field"><label for="veh">Vehículo</label><input id="veh" name="veh" type="text" placeholder="Marca, modelo y año" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="serv">Servicio que necesitas *</label>
+        <select id="serv" name="serv" required>
+          <option value="" disabled selected>Selecciona un servicio…</option>
+          <option>Sistema de frenos</option>
+          <option>Afinación</option>
+          <option>Sistema de enfriamiento</option>
+          <option>Diagnóstico computarizado</option>
+          <option>Fuel Injection / Limpieza de inyectores</option>
+          <option>Sistema eléctrico</option>
+          <option>Revisión para carretera</option>
+          <option>Suspensión y dirección</option>
+          <option>Mantenimiento a flotillas</option>
+          <option>Traslado sin costo (mi auto no enciende)</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="field"><label for="msg">Cuéntanos qué le pasa a tu auto</label><textarea id="msg" name="msg" placeholder="Ej. Marca una luz de check engine, hace ruido al frenar…"></textarea></div>
+      <button type="submit" class="btn btn-red">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Enviar solicitud por WhatsApp
+      </button>
+      <p class="form-note">🔒 Tus datos solo se usan para contactarte sobre tu servicio.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ MAPA ============ -->
+<div class="map-wrap">
+  <div class="map-head">
+    <h2>📍 ¿Cómo llegar?</h2>
+    <p>Estamos en <b>Escobedo Oriente No. 129-A (entre Higuera y Aguirre), Tlajomulco de Zúñiga, Jal.</b></p>
+  </div>
+  <iframe class="map" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Mapa de ubicación Servi Autos"
+    src="https://www.google.com/maps?q=Escobedo+Oriente+129-A,+Tlajomulco+de+Z%C3%BA%C3%B1iga,+Jalisco&z=16&output=embed"></iframe>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#inicio" class="logo-foot" aria-label="Servi Autos">
+          <img src="logo-servi-autos.png" alt="Servi Autos" width="226" height="172">
+        </a>
+        <p style="font-size:.9rem">Taller automotriz profesional en Tlajomulco de Zúñiga. Mecánica general, diagnóstico computarizado, flotillas y traslado sin costo dentro del área.</p>
+      </div>
+      <div>
+        <h4>Enlaces rápidos</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul class="fcontact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 33 1809 5768</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> serviautos97@gmail.com</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Escobedo Oriente No. 129-A, Tlajomulco de Zúñiga, Jal.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="year"></span> <b>Servi Autos · Taller Automotriz</b> — Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FLOTANTE (escritorio) ============ -->
+<a class="wa-float" href="https://wa.me/523318095768?text=Hola%20Servi%20Autos%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener" aria-label="Chatear por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.5-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.6-1.5-.9-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.8.8-1.2 1.9-1.2 3.2.1 1.4.6 2.7 1.5 3.8 1.7 2.5 3.9 4.5 6.6 5.6 2.3 1 3.5.9 4.8.7.8-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<!-- ============ BARRA INFERIOR (solo celular) ============ -->
+<div class="mobile-bar" role="navigation" aria-label="Acciones rápidas">
+  <a href="tel:+523318095768" class="mb-call">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    Llamar
+  </a>
+  <a href="https://wa.me/523318095768?text=Hola%20Servi%20Autos%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="mb-wa">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.5-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.6-1.5-.9-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.8.8-1.2 1.9-1.2 3.2.1 1.4.6 2.7 1.5 3.8 1.7 2.5 3.9 4.5 6.6 5.6 2.3 1 3.5.9 4.8.7.8-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+    WhatsApp
+  </a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Escobedo+Oriente+129-A+Tlajomulco+de+Z%C3%BA%C3%B1iga+Jalisco" target="_blank" rel="noopener" class="mb-map">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Cómo llegar
+  </a>
+</div>
+
+<script>
+  const ham = document.getElementById('hamburger'), links = document.getElementById('navLinks');
+  function toggleMenu(open){
+    const isOpen = open ?? !links.classList.contains('open');
+    links.classList.toggle('open', isOpen);
+    ham.classList.toggle('active', isOpen);
+    document.body.classList.toggle('menu-open', isOpen);
+    ham.setAttribute('aria-expanded', isOpen);
+    ham.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+  }
+  ham.addEventListener('click', () => toggleMenu());
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') toggleMenu(false); });
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+  }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const g = id => document.getElementById(id).value.trim();
+    const txt = `Hola Servi Autos 👋%0A%0A*Nombre:* ${encodeURIComponent(g('nombre'))}%0A*Teléfono:* ${encodeURIComponent(g('tel'))}%0A*Correo:* ${encodeURIComponent(g('email')||'No proporcionado')}%0A*Vehículo:* ${encodeURIComponent(g('veh')||'No especificado')}%0A*Servicio:* ${encodeURIComponent(g('serv'))}%0A*Detalle:* ${encodeURIComponent(g('msg')||'Sin comentarios adicionales')}`;
+    window.open(`https://wa.me/523318095768?text=${txt}`, '_blank');
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
